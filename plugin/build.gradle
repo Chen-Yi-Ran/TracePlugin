@@ -1,0 +1,64 @@
+
+apply plugin:'java-gradle-plugin'
+apply plugin: 'org.jetbrains.kotlin.jvm'
+apply plugin: 'maven-publish'
+
+dependencies {
+    implementation 'com.stary.plugin:method-time-cost-annotations:1.0.0'
+    implementation 'com.android.tools.build:gradle:8.6.1'
+    //核心api，提供visitor api
+    implementation 'org.ow2.asm:asm:9.6'
+    //可选，提供了一些基于核心api的预定义类转换器
+    implementation 'org.ow2.asm:asm-commons:9.6'
+    //可选，提供了一些基于核心api的工具类
+    implementation 'org.ow2.asm:asm-util:9.6'
+
+}
+
+gradlePlugin{
+    plugins{
+        MethodTimeCostPlugin{
+            //id:apply时引用的plugin id
+            id = 'com.stary.plugin.MethodTimeCostPlugin'
+            //implementationClass:Plugin路径
+            implementationClass = 'com.stary.plugin.TimeCostPlugin'
+        }
+    }
+}
+
+group 'com.stary.plugin.MethodTimeCostPlugin'
+version '0.0.8-SNAPSHOT'
+
+publishing {
+    //配置Plugin GAV
+    publications {
+        maven(MavenPublication){
+            groupId = group
+            artifactId = 'MethodTimeCostPlugin'
+            version = version
+        }
+    }
+
+    //配置仓库地址
+    repositories {
+        maven {
+            url layout.buildDirectory.dir("maven-repo")
+        }
+    }
+
+/*    repositories {
+        maven {
+            allowInsecureProtocol = true
+            if (project.version.endsWith("SNAPSHOT")){
+                url uri(MAVEN_SNAPSHOT_URL)
+//                url uri('../custom_plugin_repo')
+            } else {
+                url uri(MAVEN_RELEASE_URL)
+            }
+            credentials {
+                username MAVEN_NAME
+                password MAVEN_PASSWORD
+            }
+        }
+    }*/
+}

@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish' // ← 启用发布能力
+}
+
+group = 'com.stary.plugin'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = group
+            artifactId = 'method-time-cost-annotations' // ← 建议命名清晰
+            version = version
+            from components.java // ← 发布 jar + pom
+        }
+    }
+    //配置仓库地址
+/*    repositories {
+        maven {
+            url layout.buildDirectory.dir("maven-repo")
+        }
+    }*/
+
+        repositories {
+        maven {
+            allowInsecureProtocol = true
+            if (project.version.endsWith("SNAPSHOT")){
+                url uri(MAVEN_SNAPSHOT_URL)
+//                url uri('../custom_plugin_repo')
+            } else {
+                url uri(MAVEN_RELEASE_URL)
+            }
+            credentials {
+                username MAVEN_NAME
+                password MAVEN_PASSWORD
+            }
+        }
+    }
+}

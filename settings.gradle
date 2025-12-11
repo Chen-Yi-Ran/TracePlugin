@@ -1,0 +1,47 @@
+pluginManagement {
+    repositories {
+        maven {
+            url './plugin/build/maven-repo'
+        }
+        maven {
+            allowInsecureProtocol = true
+            url "${MAVEN_DOMAIN}/repository/maven-public/"
+        }
+        maven {
+            allowInsecureProtocol = true
+            url "${MAVEN_DOMAIN}/repository/stary/"
+        }
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven {
+            url './plugin/build/maven-repo'
+        }
+        maven {
+            allowInsecureProtocol = true
+            url "${MAVEN_DOMAIN}/repository/maven-public/"
+        }
+        maven {
+            allowInsecureProtocol = true
+            url "${MAVEN_DOMAIN}/repository/stary/"
+        }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "TracePlugin"
+include ':app'
+include ':plugin'
+include ':annotations'
